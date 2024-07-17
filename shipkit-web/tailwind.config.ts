@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  plugins: [
+    require('daisyui'),
+  ],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,6 +11,8 @@ const config: Config = {
   ],
   theme: {
     colors: {
+      primary: '#00ADB5',
+      secondary: '#222831',
       'grey': '#222831',
       'lightgrey': '#393E46',
       'blue': '#00ADB5',
@@ -21,8 +26,5 @@ const config: Config = {
       },
     },
   },
-  plugins: [
-    require('daisyui'),
-  ],
 };
 export default config;

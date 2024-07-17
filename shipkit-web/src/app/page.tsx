@@ -1,12 +1,11 @@
 import NavBar from "./components/navbar";
+import LandingScreen from "./components/landingscreen";
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-grey">
       <NavBar />
-      <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-        <button className="btn">Test</button>
-      </div>
+      <LandingScreen />
     </main>
   );
 }
