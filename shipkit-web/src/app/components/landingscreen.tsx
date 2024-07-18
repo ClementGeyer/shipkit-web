@@ -21,7 +21,6 @@ export default function LandingScreen() {
                             allowFullScreen>
                         </iframe>
                     </div>
-                    {/* <iframe src="https://www.youtube.com/watch?v=H58vbez_m4E" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"/> */}
                 </div>
             </div>
         </div>
