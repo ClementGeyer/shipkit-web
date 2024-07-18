@@ -4,7 +4,7 @@ export default function NavBar() {
             <ul className="menu menu-vertical lg:menu-horizontal bg-base-200 rounded-box">
                 <li><a className="text-white" href="/">Home</a></li>
                 <li><a className="text-white" href="/pricing">Pricing</a></li>
-                <li><a className="text-white" href="/contact">Contact</a></li>
+                <li><a className="text-white" href="/contact">Docs</a></li>
             </ul>
         </div>
     );
