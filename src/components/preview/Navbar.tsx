@@ -6,8 +6,8 @@ import Media from "@/components/preview/Media";
 
 const Navbar: React.FC = () => {
   return (
-    <header className="md:px-spacing_sm p-spacing_xs text-center flex flex-row justify-between items-center">
-      <a href={siteConfig.url} className="lg:w-64 lg:h-12 md:w-32 md:h-10 w-20 h-4 flex">
+    <header className="mb-10 text-center flex flex-row justify-between items-center">
+      <a href={siteConfig.url} className="w-32 h-10 flex">
         <Media
           type="image"
           alt="logo"
@@ -16,14 +16,15 @@ const Navbar: React.FC = () => {
           className="w-full h-auto"
         />
       </a>
-      <div className="grid grid-flow-col md:gap-gap_lg gap-gap_sm">
+      <div className="grid grid-flow-col gap-2">
         <a
           href="#"
-          className="md:text-body text-extraSmall relative flex items-center text-primary before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:bg-primary before:w-0 before:transition-all before:duration-300 hover:before:w-full"
+          className="text-xs relative flex items-center text-primary before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:bg-primary before:w-0 before:transition-all before:duration-300 hover:before:w-full"
         >
           Documentation
         </a>
         <ButtonLink
+          size="sm"
           label="Get Started"
           href="#"
           style="primary"

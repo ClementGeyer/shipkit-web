@@ -16,7 +16,7 @@ const Maker: React.FC = () => {
             <hr />
             <DesignStep />
         </div>
-        <div className="w-[50vw] m-20">
+        <div className="w-[50vw] mx-20">
             <WebsitePreview />
         </div>
       </div>
