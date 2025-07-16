@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import "../styles/globals.css";
+import { Raleway } from "next/font/google";
+import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 
-const poppins = Poppins({
+const raleway = Raleway({
   subsets: ["latin"],
   weight: "400",
 });
@@ -19,9 +19,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light">
-      <body className={poppins.className}>
-        <main className="h-fit min-h-[70vh] text-poppins bg-background">
+    <html lang="en" data-theme="light" className="bg-neutral-400">
+      <body className={raleway.className}>
+        <main className="h-fit text-poppins">
           {children}
         </main>
       </body>
