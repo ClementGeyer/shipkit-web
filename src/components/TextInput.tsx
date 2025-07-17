@@ -1,19 +1,36 @@
 import React from "react";
 
-interface TextInputProps{
-    name: string;
+interface TextInputProps {
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+  showError?: boolean;
 }
 
-const TextInput: React.FC<TextInputProps> = ({ name }) => {
+const TextInput: React.FC<TextInputProps> = ({
+  name,
+  value,
+  onChange,
+  showError = false,
+}) => {
   return (
-    <div>
-      <label
-        htmlFor="text-input"
-        className="block mb-1 text-black"
+    <div className="flex flex-col gap-1">
+      <label>{name}</label>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`p-2 rounded-xl border shadow-xl w-96 ${
+          showError ? "border-red-500" : "border-black"
+        }`}
+      />
+      <span
+        className={`text-sm text-error h-4 transition-all duration-200 ${
+          showError ? "visible" : "invisible"
+        }`}
       >
-        {name}
-      </label>
-      <input type="text" id="text-input" className="w-96 bg-transparent outline-none border border-black rounded-xl p-3 shadow-xl" />
+        This field is required.
+      </span>
     </div>
   );
 };

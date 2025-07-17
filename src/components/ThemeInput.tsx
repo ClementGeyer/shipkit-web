@@ -1,5 +1,4 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
 
 interface ThemeInputProps {
   colors: {
@@ -8,17 +7,18 @@ interface ThemeInputProps {
     default: string;
     background: string;
   };
+  selected?: boolean;
+  onClick?: () => void;
 }
 
-const ThemeInput: React.FC<ThemeInputProps> = ({ colors }) => {
-  const [clicked, setClicked] = useState(false);
-
+const ThemeInput: React.FC<ThemeInputProps> = ({ colors, selected, onClick }) => {
   return (
     <button
-      className={`w-52 bg-transparent outline-none border border-black rounded-xl p-2 shadow-xl flex flex-row justify-around items-center ${
-        clicked ? "bg-primary" : "bg-transparent"
+      type="button"
+      className={`w-52 outline-none border border-black rounded-xl p-2 shadow-xl flex flex-row justify-around items-center ${
+        selected ? "bg-primary" : ""
       }`}
-      onClick={() => setClicked(!clicked)}
+      onClick={onClick}
     >
       <div
         style={{ backgroundColor: colors.primary }}

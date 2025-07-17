@@ -31,7 +31,7 @@ const SelectInput: React.FC<SelectInputProps> = ({ name, options }) => {
               <ListboxOption
                 key={option.value}
                 value={option}
-                className="p-2 cursor-pointer bg-neutral-400 hover:bg-primary hover:text-white first:rounded-t-[0.7rem] last:rounded-b-[0.7rem]"
+                className="p-2 cursor-pointer hover:bg-primary hover:text-white first:rounded-t-[0.7rem] last:rounded-b-[0.7rem]"
               >
                 {option.name}
               </ListboxOption>
