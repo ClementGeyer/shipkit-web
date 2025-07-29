@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import ThemeInput from "@/components/ThemeInput";
 import SelectInput from "@/components/SelectInput";
 import Button from "@/components/Button";
+import { useDesignState } from "@/context/DesignStateContext";
 
 interface DesignStepProps {
   step: number;
@@ -15,14 +16,12 @@ const colors = {
   background: "#FFFFFF",
 };
 
-const options = [
-  { name: "2px", value: 2 },
-  { name: "4px", value: 4 },
-  { name: "6px", value: 6 },
-  { name: "8px", value: 8 },
-];
+const options = ["12px", "14px", "16px", "18px"];
 
 const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
+  const { bodyFontSize, setDesignState } = useDesignState();
+  console.log("bodyFontSize now:", bodyFontSize);
+
   const [selectedThemeIndex, setSelectedThemeIndex] = useState(0);
 
   const handleNextStep = () => {
@@ -46,13 +45,19 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
             />
           ))}
         </div>
-        <SelectInput name="Font family" options={options} />
+        {/* <SelectInput name="Font family" options={options} /> */}
         <div className="flex flex-row gap-4">
-          <SelectInput name="Heading size" options={options} />
-          <SelectInput name="Text size" options={options} />
+          {/* <SelectInput name="Heading size" options={options} /> */}
+          <SelectInput
+            name="Text size"
+            keyValue="bodyFontSize"
+            options={options}
+            designState={bodyFontSize}
+            setDesignState={setDesignState}
+          />
         </div>
-        <SelectInput name="Border radius" options={options} />
-        <SelectInput name="Spacing" options={options} />
+        {/* <SelectInput name="Border radius" options={options} />
+        <SelectInput name="Spacing" options={options} /> */}
       </div>
       <div className="flex justify-between mt-auto">
         <Button name="Back" onClick={() => setStep(step - 1)} />

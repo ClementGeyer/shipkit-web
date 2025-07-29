@@ -1,14 +1,14 @@
 import React from "react";
-import FeaturesMultiple from "@/components/preview/FeaturesMultiple";
 import Navbar from "@/components/preview/Navbar";
-import Hero from "@/components/preview/Hero";
+import Footer from "@/components/preview/Footer";
+import LandingPage from "./preview/LandingPage";
 
 const WebsitePreview: React.FC = () => {
   return (
-    <div className="h-[80vh] border border-black rounded-xl p-10 overflow-y-scroll shadow-xl">
+    <div className="h-[90vh] w-[50vw] border border-black rounded-xl overflow-y-scroll shadow-xl">
         <Navbar />
-        <Hero />
-        <FeaturesMultiple />
+        <LandingPage />
+        <Footer />
     </div>
   );
 };

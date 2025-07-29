@@ -5,35 +5,33 @@ import {
   ListboxOptions,
   ListboxOption,
 } from "@headlessui/react";
-import { useState } from "react";
+import { DesignState } from "@/context/DesignStateContext";
 
 interface SelectInputProps {
   name: string;
-  options: {
-    name: string;
-    value: number;
-  }[];
+  keyValue: string;
+  options: string[];
+  designState: string;
+  setDesignState: (newState: Partial<DesignState>) => void;
 }
 
-const SelectInput: React.FC<SelectInputProps> = ({ name, options }) => {
-  const [selected, setSelected] = useState(options[0]);
-
+const SelectInput: React.FC<SelectInputProps> = ({ name, keyValue, options, designState, setDesignState }) => {
   return (
     <div>
       <p className="block mb-1 text-black">{name}</p>
       <div className="relative w-52">
-        <Listbox value={selected} onChange={setSelected}>
+        <Listbox value={designState} onChange={(val) => setDesignState({ [keyValue]: val })}>
           <ListboxButton className="w-full bg-transparent outline-none border border-black rounded-xl p-2 pr-10 shadow-xl text-left">
-            {selected.name}
+            {designState}
           </ListboxButton>
           <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10">
             {options.map((option) => (
               <ListboxOption
-                key={option.value}
+                key={option}
                 value={option}
                 className="p-2 cursor-pointer hover:bg-primary hover:text-white first:rounded-t-[0.7rem] last:rounded-b-[0.7rem]"
               >
-                {option.name}
+                {option}
               </ListboxOption>
             ))}
           </ListboxOptions>
