@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { useDesignState } from "@/context/DesignStateContext";
 
 interface SectionProps {
   children: ReactNode;
@@ -6,8 +7,10 @@ interface SectionProps {
 }
 
 const Section: React.FC<SectionProps> = ({ children, className = "" }) => {
+  const { spacing } = useDesignState();
+
   return (
-    <section className={`p-8 ${className}`}>
+    <section className={className} style={{ padding: spacing.section }}>
       {children}
     </section>
   );

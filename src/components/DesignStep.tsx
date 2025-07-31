@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import ThemeInput from "@/components/ThemeInput";
 import SelectInput from "@/components/SelectInput";
 import Button from "@/components/Button";
@@ -16,11 +16,55 @@ const colors = {
   background: "#FFFFFF",
 };
 
-const options = ["12px", "14px", "16px", "18px"];
+const optionsBody = ["12px", "14px", "16px", "18px"];
+const optionsHeading = ["32px", "34px", "36px", "38px"];
+const optionsRadius = [
+  ".25rem",
+  ".5rem",
+  ".75rem",
+  "1rem",
+  "1.25rem",
+  "1.5rem",
+  "1.75rem",
+];
+const optionsSpacing = [".5rem", "1rem", "1.5rem", "2rem", "2.5rem", "3rem"];
+const optionsFont = [
+  "Monospace",
+  "Inter",
+  "Josefin Sans",
+  "Roboto",
+  "Open Sans",
+  "Rubik",
+  "DM Sans",
+  "Poppins",
+  "Lato",
+  "Nunito",
+  "Ubuntu",
+  "Ranade",
+  "Source Sans Pro",
+  "Work Sans",
+  "Manrope",
+  "Object Sans",
+  "Raleway",
+  "Montserrat",
+  "Playfair Display",
+  "Libre Baskerville",
+  "Soria",
+  "Neuton",
+  "Lora",
+  "Sreda",
+  "Arvo",
+];
 
 const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
-  const { bodyFontSize, setDesignState } = useDesignState();
-  console.log("bodyFontSize now:", bodyFontSize);
+  const {
+    bodyFontSize,
+    headingFontSize,
+    borderRadius,
+    fontFamily,
+    spacing,
+    setDesignState,
+  } = useDesignState();
 
   const [selectedThemeIndex, setSelectedThemeIndex] = useState(0);
 
@@ -35,7 +79,7 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
           <b>Step 2: </b>Design
         </h1>
         <p>Choose a theme</p>
-        <div className="grid grid-flow-row grid-cols-3 gap-4">
+        <div className="flex flex-row flex-wrap gap-4">
           {[...Array(5)].map((_, idx) => (
             <ThemeInput
               key={idx}
@@ -45,19 +89,59 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
             />
           ))}
         </div>
-        {/* <SelectInput name="Font family" options={options} /> */}
+        <SelectInput
+          name="Font family"
+          keyValue="fontFamily"
+          options={optionsFont}
+          designState={fontFamily}
+          setDesignState={setDesignState}
+        />
         <div className="flex flex-row gap-4">
-          {/* <SelectInput name="Heading size" options={options} /> */}
+          <SelectInput
+            name="Heading size"
+            keyValue="headingFontSize"
+            options={optionsHeading}
+            designState={headingFontSize}
+            setDesignState={setDesignState}
+          />
           <SelectInput
             name="Text size"
             keyValue="bodyFontSize"
-            options={options}
+            options={optionsBody}
             designState={bodyFontSize}
             setDesignState={setDesignState}
           />
         </div>
-        {/* <SelectInput name="Border radius" options={options} />
-        <SelectInput name="Spacing" options={options} /> */}
+        <SelectInput
+          name="Border radius"
+          keyValue="borderRadius.custom"
+          options={optionsRadius}
+          designState={borderRadius.custom}
+          setDesignState={setDesignState}
+        />
+        <div className="flex flex-row gap-4">
+          <SelectInput
+            name="Spacing Section"
+            keyValue="spacing.section"
+            options={optionsSpacing}
+            designState={spacing.section}
+            setDesignState={setDesignState}
+          />
+          <SelectInput
+            name="Spacing Element"
+            keyValue="spacing.element"
+            options={optionsSpacing}
+            designState={spacing.element}
+            setDesignState={setDesignState}
+          />
+          <SelectInput
+            name="Spacing Title"
+            keyValue="spacing.title"
+            options={optionsSpacing}
+            designState={spacing.title}
+            setDesignState={setDesignState}
+          />
+        </div>
       </div>
       <div className="flex justify-between mt-auto">
         <Button name="Back" onClick={() => setStep(step - 1)} />

@@ -15,16 +15,25 @@ interface SelectInputProps {
   setDesignState: (newState: Partial<DesignState>) => void;
 }
 
-const SelectInput: React.FC<SelectInputProps> = ({ name, keyValue, options, designState, setDesignState }) => {
+const SelectInput: React.FC<SelectInputProps> = ({
+  name,
+  keyValue,
+  options,
+  designState,
+  setDesignState,
+}) => {
   return (
     <div>
       <p className="block mb-1 text-black">{name}</p>
       <div className="relative w-52">
-        <Listbox value={designState} onChange={(val) => setDesignState({ [keyValue]: val })}>
+        <Listbox
+          value={designState}
+          onChange={(val) => setDesignState({ [keyValue]: val })}
+        >
           <ListboxButton className="w-full bg-transparent outline-none border border-black rounded-xl p-2 pr-10 shadow-xl text-left">
             {designState}
           </ListboxButton>
-          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10">
+          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10 max-h-60 overflow-y-auto">
             {options.map((option) => (
               <ListboxOption
                 key={option}

@@ -21,7 +21,7 @@ const Maker: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center h-[100vh] px-16">
+      <div className="flex items-center justify-center h-[100vh] pr-16">
         <WebsitePreview />
       </div>
     </div>

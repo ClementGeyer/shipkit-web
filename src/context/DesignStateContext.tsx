@@ -4,9 +4,15 @@ import { createContext, useContext, useState, ReactNode } from "react";
 export type DesignState = {
   bodyFontSize: string;
   headingFontSize: string;
-  spacing: string;
+  spacing: {
+    section: string;
+    element: string;
+    title: string;
+  };
   fontFamily: string;
-  borderRadius: string;
+  borderRadius: {
+    custom: string;
+  };
 };
 
 type DesignContextType = DesignState & {
@@ -16,9 +22,15 @@ type DesignContextType = DesignState & {
 const defaultState: DesignState = {
   bodyFontSize: "16px",
   headingFontSize: "36px",
-  spacing: "20px",
-  fontFamily: "sans-serif",
-  borderRadius: "8px",
+  spacing: {
+    section: "3rem",
+    element: "1.5rem",
+    title: ".5rem",
+  },
+  fontFamily: "Arial",
+  borderRadius: {
+    custom: ".5rem",
+  },
 };
 
 const DesignContext = createContext<DesignContextType>({
@@ -31,9 +43,34 @@ const DesignContext = createContext<DesignContextType>({
 export const DesignProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<DesignState>(defaultState);
 
-  const setDesignState = (newState: Partial<DesignState>) => {
-    console.log("✅ setDesignState", newState);
-    setState((prev) => ({ ...prev, ...newState }));
+  const setDesignState = (newState: Record<string, any>) => {
+    setState((prev: DesignState) => {
+      let nextState: any = { ...prev };
+
+      for (const fullKey in newState) {
+        const value = newState[fullKey];
+
+        if (fullKey.includes(".")) {
+          const keys = fullKey.split(".");
+          let cur = nextState;
+
+          for (let i = 0; i < keys.length - 1; i++) {
+            const key = keys[i];
+
+            if (typeof cur[key] !== "object" || cur[key] === null) {
+              cur[key] = {};
+            }
+            cur = cur[key];
+          }
+
+          cur[keys[keys.length - 1]] = value;
+        } else {
+          nextState[fullKey] = value;
+        }
+      }
+
+      return nextState as DesignState;
+    });
   };
 
   return (
