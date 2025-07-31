@@ -19,32 +19,51 @@ const Button: React.FC<ButtonProps> = ({
   href,
   external = false,
 }) => {
-  const { borderRadius } = useDesignState();
-  const baseClass = `btn shadow-xl ${className}`;
-  const variantClass = outline
-    ? "bg-transparent hover:bg-white hover:text-primary"
-    : "bg-primary text-white hover:bg-primary/90";
+  const { borderRadius, colors } = useDesignState();
 
-  const combinedClass = `${baseClass} ${variantClass}`;
+  const baseClass = `btn shadow-xl ${className} relative overflow-hidden`;
+
+  const inlineStyles: React.CSSProperties = {
+    borderRadius: borderRadius.custom,
+    backgroundColor: outline ? "transparent" : colors.primary,
+    color: outline ? colors.primary : "white",
+  };
+
+  const variantHoverClass = outline
+    ? "hover:bg-white hover:text-primary"
+    : "hover:bg-primary/90";
+
+  const combinedClass = `${baseClass} ${variantHoverClass}`;
 
   if (href) {
     if (external) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={combinedClass} style={{ borderRadius: borderRadius.custom }}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={combinedClass}
+          style={inlineStyles}
+        >
           {label}
         </a>
       );
     }
 
     return (
-      <Link href={href} className={combinedClass} style={{ borderRadius: borderRadius.custom }}>
+      <Link href={href} className={combinedClass} style={inlineStyles}>
         {label}
       </Link>
     );
   }
 
   return (
-    <button type="button" onClick={onClick} className={combinedClass} style={{ borderRadius: borderRadius.custom }}>
+    <button
+      type="button"
+      onClick={onClick}
+      className={combinedClass}
+      style={inlineStyles}
+    >
       {label}
     </button>
   );

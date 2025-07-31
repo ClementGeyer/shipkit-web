@@ -9,12 +9,33 @@ interface DesignStepProps {
   setStep: (value: number) => void;
 }
 
-const colors = {
-  primary: "#BCE8BA",
-  secondary: "#80BE7C",
-  default: "#BD8B53",
-  background: "#FFFFFF",
-};
+const optionsColors = [
+  {
+    primary: "#01ACB5",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
+  {
+    primary: "#FFB8D1",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
+  {
+    primary: "#FFB8B1",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
+  {
+    primary: "#B1D1FF",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
+  {
+    primary: "#B8FFB1",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
+];
 
 const optionsBody = ["12px", "14px", "16px", "18px"];
 const optionsHeading = ["32px", "34px", "36px", "38px"];
@@ -80,12 +101,14 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
         </h1>
         <p>Choose a theme</p>
         <div className="flex flex-row flex-wrap gap-4">
-          {[...Array(5)].map((_, idx) => (
+          {optionsColors.map((colors, idx) => (
             <ThemeInput
               key={idx}
               colors={colors}
+              keyValue="colors"
               selected={selectedThemeIndex === idx}
-              onClick={() => setSelectedThemeIndex(idx)}
+              onSelected={() => setSelectedThemeIndex(idx)}
+              setDesignState={setDesignState}
             />
           ))}
         </div>

@@ -9,7 +9,7 @@ import feature3 from "../../../public/feature_sample3.png";
 import { useDesignState } from "@/context/DesignStateContext";
 
 const LandingPage: React.FC = () => {
-  const { bodyFontSize, headingFontSize, spacing, borderRadius, fontFamily } =
+  const { bodyFontSize, headingFontSize, spacing, borderRadius, fontFamily, colors } =
     useDesignState();
 
     useEffect(() => {
@@ -20,16 +20,16 @@ const LandingPage: React.FC = () => {
     <>
       <Section>
         <h1
-          className="text-center text-black font-bold"
-          style={{ fontSize: headingFontSize, marginBottom: spacing.title }}
+          className="text-center font-bold"
+          style={{ fontSize: headingFontSize, marginBottom: spacing.title, color: colors.text }}
         >
           Build Limitless Web Experiences Without Touching a Line of Code.
         </h1>
 
         <div className="w-full flex flex-col justify-between items-center">
           <p
-            className="text-center text-black"
-            style={{ fontSize: bodyFontSize }}
+            className="text-center"
+            style={{ fontSize: bodyFontSize, color: colors.text }}
           >
             Empowering over <b>50,000+</b> creators worldwide — from solo
             founders to enterprise teams. Join them today.
@@ -42,14 +42,14 @@ const LandingPage: React.FC = () => {
       </Section>
       <Section>
         <h2
-          className="text-center text-black font-bold"
-          style={{ fontSize: headingFontSize, marginBottom: spacing.title }}
+          className="text-center font-bold"
+          style={{ fontSize: headingFontSize, marginBottom: spacing.title, color: colors.text }}
         >
           Features
         </h2>
         <div
-          className="flex flex-row justify-center text-black text-center"
-          style={{ gap: spacing.element }}
+          className="flex flex-row justify-center text-center"
+          style={{ gap: spacing.element, color: colors.text }}
         >
           <Card outline>
             <div className="flex flex-col items-center">

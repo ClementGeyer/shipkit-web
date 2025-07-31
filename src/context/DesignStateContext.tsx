@@ -13,6 +13,11 @@ export type DesignState = {
   borderRadius: {
     custom: string;
   };
+  colors: {
+    primary: string;
+    background: string;
+    text: string;
+  };
 };
 
 type DesignContextType = DesignState & {
@@ -31,6 +36,11 @@ const defaultState: DesignState = {
   borderRadius: {
     custom: ".5rem",
   },
+  colors: {
+    primary: "#4A90E2",
+    background: "#FFFFFF",
+    text: "#000000",
+  },
 };
 
 const DesignContext = createContext<DesignContextType>({
@@ -44,6 +54,7 @@ export const DesignProvider = ({ children }: { children: ReactNode }) => {
   const [state, setState] = useState<DesignState>(defaultState);
 
   const setDesignState = (newState: Record<string, any>) => {
+    console.log(newState)
     setState((prev: DesignState) => {
       let nextState: any = { ...prev };
 
