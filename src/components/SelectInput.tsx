@@ -33,7 +33,7 @@ const SelectInput: React.FC<SelectInputProps> = ({
           <ListboxButton className="w-full bg-transparent outline-none border border-black rounded-xl p-2 pr-10 shadow-xl text-left">
             {designState}
           </ListboxButton>
-          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10 max-h-60 overflow-y-auto">
+          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10 max-h-48 overflow-y-auto">
             {options.map((option) => (
               <ListboxOption
                 key={option}
