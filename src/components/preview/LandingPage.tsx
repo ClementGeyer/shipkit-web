@@ -51,7 +51,7 @@ const LandingPage: React.FC = () => {
           className="flex flex-row justify-center text-center"
           style={{ gap: spacing.element, color: colors.text }}
         >
-          <Card outline>
+          <Card>
             <div className="flex flex-col items-center">
               <Image
                 alt="image"
@@ -70,7 +70,7 @@ const LandingPage: React.FC = () => {
               </p>
             </div>
           </Card>
-          <Card outline>
+          <Card>
             <div className="flex flex-col items-center">
               <Image
                 alt="image"

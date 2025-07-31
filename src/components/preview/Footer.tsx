@@ -3,14 +3,17 @@ import { siteConfig } from "@/config/site";
 import { useDesignState } from "@/context/DesignStateContext";
 
 const Footer: React.FC = () => {
-  const { headingFontSize, bodyFontSize } = useDesignState();
+  const { headingFontSize, bodyFontSize, colors } = useDesignState();
 
   return (
     <footer className="px-16 pt-7 text-black">
       <div className="flex flex-row justify-between items-center">
         <a href={siteConfig.url}>
           <div className="flex flex-col">
-            <div className="justify-center flex h-fit items-center gap-2" style={{ fontSize: bodyFontSize }}>
+            <div
+              className="justify-center flex h-fit items-center gap-2"
+              style={{ fontSize: bodyFontSize }}
+            >
               <Image src={"/favicon.ico"} alt={"Logo"} width={30} height={30} />
               <p style={{ fontSize: headingFontSize }}>{siteConfig.title}</p>
             </div>
@@ -18,13 +21,19 @@ const Footer: React.FC = () => {
           </div>
         </a>
         <div>
-          <h2 className="text-center" style={{ fontSize: headingFontSize }}>Socials</h2>
-          <div className="flex flex-col gap-1" style={{ fontSize: bodyFontSize }}>
+          <h2 className="text-center" style={{ fontSize: headingFontSize }}>
+            Socials
+          </h2>
+          <div
+            className="flex flex-col gap-1"
+            style={{ fontSize: bodyFontSize }}
+          >
             <a
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary hover:font-bold opacity-70"
+              className="hover:text-[var(--dynamic-color)]"
+              style={{ "--dynamic-color": colors.primary } as React.CSSProperties}
             >
               YouTube
             </a>
@@ -32,7 +41,8 @@ const Footer: React.FC = () => {
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary hover:font-bold opacity-70"
+              className="hover:text-[var(--dynamic-color)]"
+              style={{ "--dynamic-color": colors.primary } as React.CSSProperties}
             >
               YouTube
             </a>
