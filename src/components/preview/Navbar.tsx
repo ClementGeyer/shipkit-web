@@ -9,7 +9,7 @@ const Navbar: React.FC = () => {
   const { spacing, colors, bodyFontSize } = useDesignState();
 
   return (
-    <header className="px-5 py-7 text-center flex flex-row justify-between items-center">
+    <header className="px-5 py-7 text-center flex flex-row justify-between items-center shadow-xl">
       <a href={siteConfig.url} className="w-32 h-10 flex">
         <Media
           type="image"
