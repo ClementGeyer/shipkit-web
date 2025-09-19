@@ -4,82 +4,11 @@ import React, { useState } from "react";
 import Button from "@/components/Button";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-
-const files: Record<string, string> = {
-  "src/app/layout.tsx": `
-export const metadata = {
-  title: "Generated Next.js App",
-  description: "Automatically generated project",
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
-  `,
-  "src/app/page.tsx": `
-export default function HomePage() {
-  return (
-    <div style={{ fontFamily: "sans-serif", textAlign: "center", padding: "2rem" }}>
-      <h1>Hello from generated Next.js App Router (TypeScript)!</h1>
-      <p>This project was created automatically via your app.</p>
-    </div>
-  );
-}
-  `,
-  "package.json": `{
-  "name": "generated-nextjs-app-ts",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "next": "^14.2.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.2.2",
-    "@types/react": "^18.2.7",
-    "@types/node": "^20.5.1"
-  }
-}`,
-  "next.config.js": `/** @type {import('next').NextConfig} */\nmodule.exports = {};`,
-  "tsconfig.json": `{
-  "compilerOptions": {
-    "target": "ESNext",
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "noEmit": true,
-    "incremental": true,
-    "esModuleInterop": true,
-    "module": "ESNext",
-    "moduleResolution": "Node",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "preserve"
-  },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules"]
-}`,
-  "next-env.d.ts": `/// <reference types="next" />
-/// <reference types="next/types/global" />
-/// <reference types="next/image-types/global" />
-`,
-};
+import { files } from "@/config/generatedSite";
 
 const DownloadDeployStep: React.FC = () => {
-  const [repoName, setRepoName] = useState("");
-  const [gitHubToken, setGitHubToken] = useState("");
+  const [repoName, setRepoName] = useState("test-nextjs-generated");
+  const [gitHubToken, setGitHubToken] = useState(process.env.NEXT_PUBLIC_GITHUB_TOKEN || "");
   const [repoLink, setRepoLink] = useState("");
   const [vercelLink, setVercelLink] = useState("");
 
@@ -87,7 +16,7 @@ const DownloadDeployStep: React.FC = () => {
     const res = await fetch("/api/push-to-github", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ repoName, gitHubToken }),
+      body: JSON.stringify({ repoName, token: gitHubToken }),
     });
 
     const data = await res.json();

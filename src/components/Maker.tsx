@@ -7,7 +7,7 @@ import WebsitePreview from "@/components/WebsitePreview";
 import DownloadDeployStep from "@/components/DownloadDeployStep";
 
 const Maker: React.FC = () => {
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(0);
 
   return (
     <div className={`flex ${step === 3 ? "flex-col" : "flex-row"} justify-between`}>
