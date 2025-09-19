@@ -5,12 +5,17 @@ import Footer from "@/components/preview/Footer";
 import LandingPage from "@/components/preview/LandingPage";
 import { useDesignState } from "@/context/DesignStateContext";
 
-const WebsitePreview: React.FC = () => {
+interface WebsitePreviewProps {
+  step: number;
+}
+
+
+const WebsitePreview: React.FC<WebsitePreviewProps> = ({ step }) => {
   const { fontFamily } = useDesignState();
 
   return (
     <FontLoader font={fontFamily}>
-      <div className="website-preview h-[90vh] w-[50vw] border border-black rounded-xl overflow-y-scroll shadow-xl">
+      <div className={`website-preview ${step < 3 ? "h-[90vh] w-[50vw]" : "w-[90vw] h-[75vh]"} border border-black rounded-xl overflow-y-scroll shadow-xl`}>
         <Navbar />
         <LandingPage />
         <Footer />
