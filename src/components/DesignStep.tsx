@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ThemeInput from "@/components/ThemeInput";
 import SelectInput from "@/components/SelectInput";
 import Button from "@/components/Button";
 import { useDesignState } from "@/context/DesignStateContext";
+import ColorPicker from "@/components/ColorPicker";
 
 interface DesignStepProps {
   step: number;
@@ -87,7 +88,12 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
     setDesignState,
   } = useDesignState();
 
+  const [selectedColor, setSelectedColor] = useState("#1C9488");
   const [selectedThemeIndex, setSelectedThemeIndex] = useState(0);
+
+  useEffect(() => {
+    console.log(selectedColor);
+  });
 
   const handleNextStep = () => {
     setStep(step + 1);
@@ -99,19 +105,8 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
         <h1>
           <b>Step 2: </b>Design
         </h1>
-        <p>Choose a theme</p>
-        <div className="flex flex-row flex-wrap gap-4">
-          {optionsColors.map((colors, idx) => (
-            <ThemeInput
-              key={idx}
-              colors={colors}
-              keyValue="colors"
-              selected={selectedThemeIndex === idx}
-              onSelected={() => setSelectedThemeIndex(idx)}
-              setDesignState={setDesignState}
-            />
-          ))}
-        </div>
+        <p>Choose a primary color</p>
+        <ColorPicker default_value="#1C9488" />
         <SelectInput
           name="Font family"
           keyValue="fontFamily"

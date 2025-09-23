@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 import { useDesignState } from "@/context/DesignStateContext";
 
 const Footer: React.FC = () => {
-  const { headingFontSize, bodyFontSize, colors } = useDesignState();
+  const { headingFontSize, bodyFontSize, primaryColor } = useDesignState();
 
   return (
     <footer className="px-16 pt-7 text-black">
@@ -33,7 +33,7 @@ const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--dynamic-color)]"
-              style={{ "--dynamic-color": colors.primary } as React.CSSProperties}
+              style={{ "--dynamic-color": primaryColor } as React.CSSProperties}
             >
               YouTube
             </a>
@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[var(--dynamic-color)]"
-              style={{ "--dynamic-color": colors.primary } as React.CSSProperties}
+              style={{ "--dynamic-color": primaryColor } as React.CSSProperties}
             >
               YouTube
             </a>

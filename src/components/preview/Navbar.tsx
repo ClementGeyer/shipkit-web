@@ -6,7 +6,7 @@ import Media from "@/components/preview/Media";
 import { useDesignState } from "@/context/DesignStateContext";
 
 const Navbar: React.FC = () => {
-  const { spacing, colors, bodyFontSize } = useDesignState();
+  const { spacing, primaryColor, bodyFontSize } = useDesignState();
 
   return (
     <header className="px-5 py-7 text-center flex flex-row justify-between items-center shadow-xl">
@@ -26,8 +26,8 @@ const Navbar: React.FC = () => {
             {
               fontSize: bodyFontSize,
               "--tw-bg-opacity": "1",
-              "--primary": colors.primary,
-              "--dynamic-color": colors.primary,
+              "--primary": primaryColor,
+              "--dynamic-color": primaryColor,
             } as React.CSSProperties
           }
           className="relative flex items-center before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:bg-[var(--primary)] before:w-0 before:transition-all before:duration-300 hover:before:w-full hover:text-[var(--dynamic-color)]"

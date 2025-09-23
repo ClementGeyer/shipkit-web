@@ -32,7 +32,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({
   icon,
 }) => {
   const isHorizontal = orientation === "horizontal";
-  const { borderRadius, bodyFontSize, colors } = useDesignState();
+  const { borderRadius, bodyFontSize, primaryColor } = useDesignState();
   return (
     <div
       style={{ borderRadius: borderRadius.custom }}
@@ -46,7 +46,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({
             isHorizontal ? "flex-row" : "flex-col"
           } items-center gap-element mb-1`}
         >
-          <span className="w-10 h-10 border rounded-md flex justify-center items-center" style={{ backgroundColor: colors.primary }}>{icon}</span>
+          <span className="w-10 h-10 border rounded-md flex justify-center items-center" style={{ backgroundColor: primaryColor }}>{icon}</span>
           <h3 className="font-semibold text-lg">{item.name}</h3>
         </div>
         <p className={` ${!isHorizontal ? "text-center" : ""} text-gray-600`} style={{ fontSize: bodyFontSize }}>
@@ -79,11 +79,11 @@ const LandingPage: React.FC = () => {
     spacing,
     borderRadius,
     fontFamily,
-    colors,
+    primaryColor,
   } = useDesignState();
 
   useEffect(() => {
-    console.log(fontFamily);
+    console.log(primaryColor);
   });
 
   return (
@@ -94,7 +94,6 @@ const LandingPage: React.FC = () => {
           style={{
             fontSize: headingFontSize,
             marginBottom: spacing.title,
-            color: colors.text,
           }}
         >
           Build Limitless Web Experiences Without Touching a Line of Code.
@@ -103,7 +102,7 @@ const LandingPage: React.FC = () => {
         <div className="w-full flex flex-col justify-between items-center">
           <p
             className="text-center"
-            style={{ fontSize: bodyFontSize, color: colors.text }}
+            style={{ fontSize: bodyFontSize }}
           >
             Empowering over <b>50,000+</b> creators worldwide — from solo
             founders to enterprise teams. Join them today.

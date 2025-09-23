@@ -13,11 +13,7 @@ export type DesignState = {
   borderRadius: {
     custom: string;
   };
-  colors: {
-    primary: string;
-    background: string;
-    text: string;
-  };
+  primaryColor: string;
 };
 
 type DesignContextType = DesignState & {
@@ -36,11 +32,7 @@ const defaultState: DesignState = {
   borderRadius: {
     custom: ".5rem",
   },
-  colors: {
-    primary: "#4A90E2",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
+  primaryColor: "#1C9488",
 };
 
 const DesignContext = createContext<DesignContextType>({

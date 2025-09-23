@@ -24,16 +24,16 @@ const SelectInput: React.FC<SelectInputProps> = ({
 }) => {
   return (
     <div>
-      <p className="block mb-1 text-black">{name}</p>
+      <p className="block mb-1 text-black dark:text-white">{name}</p>
       <div className="relative w-52">
         <Listbox
           value={designState}
           onChange={(val) => setDesignState({ [keyValue]: val })}
         >
-          <ListboxButton className="w-full bg-transparent outline-none border border-black rounded-xl p-2 pr-10 shadow-xl text-left">
+          <ListboxButton className="w-full bg-transparent outline-none border border-black rounded-md p-2 pr-10 shadow-xl text-left dark:border-white">
             {designState}
           </ListboxButton>
-          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-xl shadow-xl z-10 max-h-48 overflow-y-auto">
+          <ListboxOptions className="absolute mt-1 w-full bg-base-100 border border-black rounded-md shadow-xl z-10 max-h-48 overflow-y-auto">
             {options.map((option) => (
               <ListboxOption
                 key={option}
@@ -48,7 +48,7 @@ const SelectInput: React.FC<SelectInputProps> = ({
 
         <div className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2">
           <svg
-            className="w-4 h-4 text-black"
+            className="w-4 h-4 text-black dark:text-white"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"

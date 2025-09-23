@@ -3,6 +3,7 @@ import { spacing, fontSize, colors } from "./token";
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {

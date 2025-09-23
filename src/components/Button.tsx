@@ -7,7 +7,7 @@ interface ButtonProps {
 
 const Button: React.FC<ButtonProps> = ({name, onClick}) => {
   return (
-    <button className="w-36 h-12 bg-transparent border border-black rounded-xl shadow-xl hover:bg-primary hover:text-white" onClick={onClick}>
+    <button className="w-36 h-12 bg-transparent border border-black rounded-md shadow-xl hover:bg-primary hover:text-white dark:border-white" onClick={onClick}>
         {name}
     </button>
   );

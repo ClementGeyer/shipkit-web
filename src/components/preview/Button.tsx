@@ -19,14 +19,14 @@ const Button: React.FC<ButtonProps> = ({
   href,
   external = false,
 }) => {
-  const { borderRadius, colors } = useDesignState();
+  const { borderRadius, primaryColor } = useDesignState();
 
   const baseClass = `btn shadow-xl ${className} relative overflow-hidden`;
 
   const inlineStyles: React.CSSProperties = {
     borderRadius: borderRadius.custom,
-    backgroundColor: outline ? "transparent" : colors.primary,
-    color: outline ? colors.primary : "white",
+    backgroundColor: outline ? "transparent" : primaryColor,
+    color: outline ? primaryColor : "white",
   };
 
   const variantHoverClass = outline
