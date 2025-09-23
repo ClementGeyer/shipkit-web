@@ -49,7 +49,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({
           <span className="w-10 h-10 border rounded-md flex justify-center items-center" style={{ backgroundColor: primaryColor }}>{icon}</span>
           <h3 className="font-semibold text-lg">{item.name}</h3>
         </div>
-        <p className={` ${!isHorizontal ? "text-center" : ""} text-gray-600`} style={{ fontSize: bodyFontSize }}>
+        <p className={`${!isHorizontal ? "text-center" : ""}`} style={{ fontSize: bodyFontSize }}>
           {item.text}
         </p>
       </div>
@@ -113,7 +113,7 @@ const LandingPage: React.FC = () => {
           </div>
         </div>
       </Section>
-      <Section className="text-black flex flex-col items-center">
+      <Section className="flex flex-col items-center">
         <h1
           className="text-center font-bold"
           style={{ marginBottom: spacing.title, fontSize: headingFontSize }}

@@ -2,6 +2,8 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
 export type DesignState = {
+  projectName: string;
+  projectDescription: string;
   bodyFontSize: string;
   headingFontSize: string;
   spacing: {
@@ -21,6 +23,8 @@ type DesignContextType = DesignState & {
 };
 
 const defaultState: DesignState = {
+  projectName: "",
+  projectDescription: "",
   bodyFontSize: "16px",
   headingFontSize: "36px",
   spacing: {

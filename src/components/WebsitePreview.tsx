@@ -15,7 +15,7 @@ const WebsitePreview: React.FC<WebsitePreviewProps> = ({ step }) => {
 
   return (
     <FontLoader font={fontFamily}>
-      <div className={`website-preview ${step < 3 ? "h-[90vh] w-[50vw]" : "w-[90vw] h-[75vh]"} border border-black rounded-xl overflow-y-scroll shadow-xl`}>
+      <div className={`website-preview ${step < 3 ? "h-[90vh] w-[50vw]" : "w-[90vw] h-[75vh]"} border border-black dark:border-white rounded-xl overflow-y-scroll shadow-xl`}>
         <Navbar />
         <LandingPage />
         <Footer />

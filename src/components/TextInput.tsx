@@ -20,8 +20,8 @@ const TextInput: React.FC<TextInputProps> = ({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`p-2 rounded-xl border shadow-xl w-96 ${
-          showError ? "border-red-500" : "border-black"
+        className={`p-2 rounded-xl border shadow-xl w-96 bg-white dark:bg-zinc-900 ${
+          showError ? "border-red-500" : "border-black dark:border-white"
         }`}
       />
       <span

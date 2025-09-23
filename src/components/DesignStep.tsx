@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import ThemeInput from "@/components/ThemeInput";
 import SelectInput from "@/components/SelectInput";
 import Button from "@/components/Button";
 import { useDesignState } from "@/context/DesignStateContext";
@@ -9,34 +8,6 @@ interface DesignStepProps {
   step: number;
   setStep: (value: number) => void;
 }
-
-const optionsColors = [
-  {
-    primary: "#01ACB5",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
-  {
-    primary: "#FFB8D1",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
-  {
-    primary: "#FFB8B1",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
-  {
-    primary: "#B1D1FF",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
-  {
-    primary: "#B8FFB1",
-    background: "#FFFFFF",
-    text: "#000000",
-  },
-];
 
 const optionsBody = ["12px", "14px", "16px", "18px"];
 const optionsHeading = ["32px", "34px", "36px", "38px"];
@@ -87,13 +58,6 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
     spacing,
     setDesignState,
   } = useDesignState();
-
-  const [selectedColor, setSelectedColor] = useState("#1C9488");
-  const [selectedThemeIndex, setSelectedThemeIndex] = useState(0);
-
-  useEffect(() => {
-    console.log(selectedColor);
-  });
 
   const handleNextStep = () => {
     setStep(step + 1);
@@ -161,7 +125,7 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
           />
         </div>
       </div>
-      <div className="flex justify-between mt-auto">
+      <div className="flex justify-between mt-8">
         <Button name="Back" onClick={() => setStep(step - 1)} />
         <Button name="Next step" onClick={handleNextStep} />
       </div>

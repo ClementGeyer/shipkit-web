@@ -331,7 +331,7 @@ const ColorPicker = ({ default_value = "#1C9488" }) => {
             "--thumb-ring-color": "#666666",
           } as React.CSSProperties
         }
-        className="z-30 flex w-full max-w-[300px] select-none flex-col items-center gap-3 overscroll-none rounded-2xl border border-black bg-white p-4 shadow-md dark:border-white dark:bg-zinc-900"
+        className="z-30 flex w-full max-w-[300px] select-none flex-col items-center gap-3 overscroll-none rounded-xl border border-black bg-white p-4 shadow-md dark:border-white dark:bg-zinc-900"
       >
         <DraggableColorCanvas
           {...color}

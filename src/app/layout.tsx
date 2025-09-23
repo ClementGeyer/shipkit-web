@@ -19,7 +19,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={`${raleway.className} bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100`}>
         <main className="text-poppins">
           {children}

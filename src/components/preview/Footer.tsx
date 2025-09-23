@@ -6,7 +6,7 @@ const Footer: React.FC = () => {
   const { headingFontSize, bodyFontSize, primaryColor } = useDesignState();
 
   return (
-    <footer className="px-16 pt-7 text-black">
+    <footer className="px-16 pt-7">
       <div className="flex flex-row justify-between items-center">
         <a href={siteConfig.url}>
           <div className="flex flex-col">

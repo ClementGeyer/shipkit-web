@@ -30,7 +30,7 @@ const Button: React.FC<ButtonProps> = ({
   };
 
   const variantHoverClass = outline
-    ? "hover:bg-white hover:text-primary"
+    ? "hover:bg-white hover:text-primary dark:border-white"
     : "hover:bg-primary/90";
 
   const combinedClass = `${baseClass} ${variantHoverClass}`;

@@ -25,7 +25,7 @@ const Maker: React.FC = () => {
           <Breadcrumb step={step} />
         </div>
         <div className="flex flex-col flex-1">
-          <div className="mx-20 flex flex-col gap-10 overflow-y-scroll">
+          <div className="mx-20 flex flex-col gap-10 overflow-y-auto">
             {step === 0 && <InformationsStep step={step} setStep={setStep} />}
             {step === 1 && <DesignStep step={step} setStep={setStep} />}
             {step === 2 && <DesignStep step={step} setStep={setStep} />}

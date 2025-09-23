@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import TextInput from "@/components/TextInput";
 import Button from "@/components/Button";
+import { useDesignState } from "@/context/DesignStateContext";
 
 interface InformationsStepProps {
   step: number;
@@ -11,24 +12,26 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
   step,
   setStep,
 }) => {
-  const [projectName, setProjectName] = useState("");
-  const [projectDescription, setProjectDescription] = useState("");
+  const { projectName, projectDescription, setDesignState } = useDesignState();
+  const [designProjectName, setProjectName] = useState(projectName);
+  const [designProjectDescription, setProjectDescription] = useState(projectDescription);
 
   const [showError, setShowError] = useState({
-    projectName: false,
-    projectDescription: false,
+    designProjectName: false,
+    designProjectDescription: false,
   });
 
   const handleNextStep = () => {
     const errors = {
-      projectName: projectName.trim() === "",
-      projectDescription: projectDescription.trim() === "",
+      designProjectName: designProjectName.trim() === "",
+      designProjectDescription: designProjectDescription.trim() === "",
     };
 
     setShowError(errors);
 
     const hasError = Object.values(errors).some((val) => val);
     if (!hasError) {
+      setDesignState({ projectName: designProjectName, projectDescription: designProjectDescription });
       setStep(step + 1);
     }
   };
@@ -41,21 +44,21 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
         </h1>
         <TextInput
           name="Project name"
-          value={projectName}
+          value={designProjectName}
           onChange={(value) => {
             setProjectName(value);
-            setShowError((prev) => ({ ...prev, projectName: false }));
+            setShowError((prev) => ({ ...prev, designProjectName: false }));
           }}
-          showError={showError.projectName}
+          showError={showError.designProjectName}
         />
         <TextInput
           name="Description"
-          value={projectDescription}
+          value={designProjectDescription}
           onChange={(value) => {
             setProjectDescription(value);
-            setShowError((prev) => ({ ...prev, projectDescription: false }));
+            setShowError((prev) => ({ ...prev, designProjectDescription: false }));
           }}
-          showError={showError.projectDescription}
+          showError={showError.designProjectDescription}
         />
       </div>
       <div className="flex justify-end mt-auto">
