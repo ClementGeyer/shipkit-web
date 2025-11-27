@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import SelectInput from "@/components/SelectInput";
+import SelectInput from "@/components/maker/SelectInput";
 import Button from "@/components/Button";
 import { useDesignState } from "@/context/DesignStateContext";
-import ColorPicker from "@/components/ColorPicker";
+import ColorPicker from "@/components/maker/ColorPicker";
 
 interface DesignStepProps {
   step: number;

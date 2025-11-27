@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import ThemeToggle from "@/components/ThemeToggle";
+import ThemeToggle from "@/components/maker/ThemeToggle";
 
 const Navbar: React.FC = () => {
   return (

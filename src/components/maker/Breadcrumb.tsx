@@ -6,7 +6,7 @@ interface BreadcrumbProps {
 
 const Breadcrumb: React.FC<BreadcrumbProps> = ({step}) => {
   return (
-    <div className="h-16 w-[30vw] border border-black rounded-xl flex flex-row justify-around items-center shadow-xl dark:border-white">
+    <div className="h-16 w-[30vw] bg-grey border border-white rounded-md flex flex-row justify-around items-center">
         <p className={`${step >= 0 && "text-primary"}`}>Informations</p>
         <p>&gt;</p>
         <p className={`${step >= 1 && "text-primary"}`}>Design</p>

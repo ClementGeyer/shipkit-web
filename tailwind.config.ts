@@ -15,7 +15,7 @@ const config: Config = {
   				DEFAULT: 'hsl(var(--secondary))',
   				foreground: 'hsl(var(--secondary-foreground))'
   			},
-  			grey: '#222831',
+  			grey: '#242424',
   			lightgrey: '#393E46',
   			blue: '#00ADB5',
   			white: '#EEEEEE',
