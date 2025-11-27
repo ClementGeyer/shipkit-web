@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Raleway } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
+import Navbar2 from "@/components/landingpage/Navbar2";
 
 const raleway = Raleway({
   subsets: ["latin"],
@@ -20,7 +21,8 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${raleway.className} bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100`}>
+      <body className={raleway.className}>
+        <Navbar2 />
         <main className="text-poppins">
           {children}
         </main>

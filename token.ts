@@ -1,7 +1,7 @@
 export const spacing = {
-  section: "3rem",
-  element: "0.5rem",
-  cta: "2rem",
+  section: "5rem",
+  element: "1.5rem",
+  title: "2rem",
 };
 
 export const fontSize: Record<string, [string, string]> = {
