@@ -1,4 +1,4 @@
-import Navbar from "@/components/landingpage/Navbar";
+import Navbar2 from "@/components/landingpage/Navbar2";
 import Hero2 from "@/components/landingpage/Hero2";
 import LogosSection from "@/components/landingpage/LogosSection";
 import Features from "@/components/landingpage/Features";
@@ -11,6 +11,7 @@ import Footer from "@/components/landingpage/Footer";
 export default function Page() {
   return (
     <div>
+      <Navbar2 />
       <Hero2 />
       <LogosSection />
       <Features title="Start with the basics" description="Add your name, description, and logo — your site instantly takes shape around your brand." />
