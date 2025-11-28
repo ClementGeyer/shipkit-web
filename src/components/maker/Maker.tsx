@@ -1,19 +1,18 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import InformationsStep from "@/components/maker/InformationsStep";
 import DesignStep from "@/components/maker/DesignStep";
 import WebsitePreview from "@/components/maker/WebsitePreview";
-import DownloadDeployStep from "@/components/maker/DownloadDeployStep";
+import OverviewStep from "@/components/maker/OverviewStep";
 import {
   CardContent,
   CardHeader,
   CardTitle,
   CardFooter,
 } from "@/components/ui/card";
-import { GripVertical } from "lucide-react";
 
 const Maker: React.FC = () => {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(2);
   const [sidebarWidth, setSidebarWidth] = useState(40);
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -25,7 +24,7 @@ const Maker: React.FC = () => {
       case 1:
         return "Design";
       case 2:
-        return "Download & Deploy";
+        return "Overview";
       default:
         return "Website Builder";
     }
@@ -40,7 +39,7 @@ const Maker: React.FC = () => {
     setIsResizing(false);
   };
 
-  const resize = (e: MouseEvent) => {
+  const resize = useCallback((e: MouseEvent) => {
     if (isResizing && sidebarRef.current) {
       const newWidth = (e.clientX / window.innerWidth) * 100;
       const MIN_WIDTH = 25;
@@ -51,21 +50,21 @@ const Maker: React.FC = () => {
       );
       setSidebarWidth(constrainedWidth);
     }
-  };
+  }, [isResizing]);
 
   useEffect(() => {
-  if (isResizing) {
-    window.addEventListener("mousemove", resize);
-    window.addEventListener("mouseup", stopResizing);
+    if (isResizing) {
+      window.addEventListener("mousemove", resize);
+      window.addEventListener("mouseup", stopResizing);
 
-    return () => {
-      window.removeEventListener("mousemove", resize);
-      window.removeEventListener("mouseup", stopResizing);
-    };
-  } else {
-    return () => {};
-  }
-}, [isResizing]);
+      return () => {
+        window.removeEventListener("mousemove", resize);
+        window.removeEventListener("mouseup", stopResizing);
+      };
+    } else {
+      return () => {};
+    }
+  }, [isResizing, resize]);
 
   useEffect(() => {
     if (isResizing) {
@@ -91,11 +90,11 @@ const Maker: React.FC = () => {
           <CardTitle className="text-2xl font-bold">{getStepTitle()}</CardTitle>
         </CardHeader>
 
-        <CardContent className="flex-1 p-6 overflow-hidden bg-background">
+        <CardContent className="flex-1 p-2 overflow-hidden bg-background">
           <div className="h-full flex flex-col">
             {step === 0 && <InformationsStep step={step} setStep={setStep} />}
             {step === 1 && <DesignStep step={step} setStep={setStep} />}
-            {step === 2 && <DownloadDeployStep />}
+            {step === 2 && <OverviewStep step={step} setStep={setStep} />}
           </div>
         </CardContent>
 
@@ -109,9 +108,7 @@ const Maker: React.FC = () => {
           className="absolute top-0 -right-2 w-4 h-full cursor-col-resize flex items-center justify-center z-20 group"
           onMouseDown={startResizing}
         >
-          <div className="w-1.5 h-24 bg-muted-foreground/30 rounded-full group-hover:bg-primary group-active:bg-primary transition-all duration-200 flex items-center justify-center">
-            <GripVertical className="h-4 w-4 text-muted-foreground/50 group-hover:text-primary group-active:text-primary transition-colors" />
-          </div>
+          <div className="w-1.5 h-24 bg-transparent rounded-full group-hover:bg-primary group-active:bg-primary transition-all duration-200 flex items-center justify-center" />
         </div>
       </div>
 

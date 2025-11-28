@@ -141,8 +141,6 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
                   <p className="text-sm text-red-500">Description is required</p>
                 )}
               </div>
-
-              {/* Logo Upload Section */}
               <div className="space-y-2">
                 <Label>Logo</Label>
                 {logoPreview ? (
@@ -202,7 +200,7 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
           </div>
         </Card>
       </div>
-      <div className="flex justify-end mt-8 p-4">
+      <div className="flex justify-end mt-4 p-4">
         <Button onClick={handleNextStep}>Next step</Button>
       </div>
     </div>

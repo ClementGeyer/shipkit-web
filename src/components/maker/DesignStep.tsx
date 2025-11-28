@@ -440,7 +440,7 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
         </div>
       </div>
 
-      <div className="flex justify-between mt-8 p-4">
+      <div className="flex justify-between mt-4 p-4">
         <Button onClick={() => setStep(step - 1)}>Back</Button>
         <Button onClick={handleNextStep}>Next step</Button>
       </div>
