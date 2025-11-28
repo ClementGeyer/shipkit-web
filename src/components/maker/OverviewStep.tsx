@@ -10,6 +10,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataList } from "@chakra-ui/react";
 import { useDesignState } from "@/context/DesignStateContext";
+import Image from "next/image";
 
 interface OverviewStepProps {
   step: number;
@@ -27,6 +28,7 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
     primaryColor,
     secondaryColor,
     spacing,
+    logo,
   } = useDesignState();
 
   const [repoName, setRepoName] = useState("test-nextjs-generated");
@@ -63,6 +65,12 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
     const blob = await zip.generateAsync({ type: "blob" });
     saveAs(blob, "nextjs-project.zip");
   };
+
+  const informationsData = [
+    { label: "Project name", value: projectName, type: "text" },
+    { label: "Project description", value: projectDescription, type: "text" },
+    { label: "Logo", value: logo, type: "image" },
+  ];
 
   const colorsData = [
     { label: "Primary color", value: primaryColor, type: "color" },
@@ -112,6 +120,34 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
             )}
           >
             <CardContent className="space-y-6">
+              <p>Informations</p>
+              <DataList.Root orientation="horizontal">
+                {informationsData.map((item, index) => (
+                  <React.Fragment key={index}>
+                    <DataList.Item key={index}>
+                      <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
+                      <DataList.ItemValue>
+                        {item.type === "image" && item.value ? (
+                          <div className="flex items-center gap-2">
+                            <div className="h-6 w-6 relative">
+                              <Image
+                                src={item.value}
+                                alt="Logo"
+                                fill
+                                className="object-contain"
+                                unoptimized
+                              />
+                            </div>
+                          </div>
+                        ) : (
+                          item.value || "Not set"
+                        )}
+                      </DataList.ItemValue>
+                    </DataList.Item>
+                  </React.Fragment>
+                ))}
+              </DataList.Root>
+              <hr className="border-gray-300 my-2" />
               <p>Colors</p>
               <DataList.Root orientation="horizontal">
                 {colorsData.map((item, index) => (
@@ -142,7 +178,9 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
                   <React.Fragment key={index}>
                     <DataList.Item>
                       <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
-                      <DataList.ItemValue>{item.value} {item.type === "number" ? "px" : ""}</DataList.ItemValue>
+                      <DataList.ItemValue>
+                        {item.value} {item.type === "number" ? "px" : ""}
+                      </DataList.ItemValue>
                     </DataList.Item>
                   </React.Fragment>
                 ))}

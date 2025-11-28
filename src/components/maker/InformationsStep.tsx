@@ -19,8 +19,7 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
 }) => {
   const { projectName, projectDescription, setDesignState } = useDesignState();
   const [designProjectName, setProjectName] = useState(projectName);
-  const [designProjectDescription, setProjectDescription] =
-    useState(projectDescription);
+  const [designProjectDescription, setProjectDescription] = useState(projectDescription);
   const [isExpanded, setIsExpanded] = useState(true);
   const [logo, setLogo] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
@@ -40,11 +39,26 @@ const InformationsStep: React.FC<InformationsStepProps> = ({
 
     const hasError = Object.values(errors).some((val) => val);
     if (!hasError) {
-      setDesignState({
-        projectName: designProjectName,
-        projectDescription: designProjectDescription,
-      });
-      setStep(step + 1);
+      if (logo) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64String = reader.result as string;
+          setDesignState({
+            projectName: designProjectName,
+            projectDescription: designProjectDescription,
+            logo: base64String,
+          });
+          setStep(step + 1);
+        };
+        reader.readAsDataURL(logo);
+      } else {
+        setDesignState({
+          projectName: designProjectName,
+          projectDescription: designProjectDescription,
+          logo: null,
+        });
+        setStep(step + 1);
+      }
     }
   };
 

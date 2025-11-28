@@ -15,6 +15,7 @@ export type DesignState = {
   borderRadius: number[];
   primaryColor: string;
   secondaryColor: string;
+  logo: string | null;
 };
 
 type DesignContextType = DesignState & {
@@ -35,6 +36,7 @@ const defaultState: DesignState = {
   borderRadius: [0.5],
   primaryColor: "#1C9488",
   secondaryColor: "#D61313",
+  logo: null,
 };
 
 const DesignContext = createContext<DesignContextType>({
