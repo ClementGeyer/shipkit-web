@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataList } from "@chakra-ui/react";
+import { useDesignState } from "@/context/DesignStateContext";
 
 interface OverviewStepProps {
   step: number;
@@ -16,6 +17,18 @@ interface OverviewStepProps {
 }
 
 const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
+  const {
+    projectName,
+    projectDescription,
+    bodyFontSize,
+    borderRadius,
+    fontFamily,
+    headingFontSize,
+    primaryColor,
+    secondaryColor,
+    spacing,
+  } = useDesignState();
+
   const [repoName, setRepoName] = useState("test-nextjs-generated");
   const [gitHubToken, setGitHubToken] = useState(
     process.env.NEXT_PUBLIC_GITHUB_TOKEN || ""
@@ -52,24 +65,24 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
   };
 
   const colorsData = [
-    { label: "Primary color", value: "#E85E41", type: "color" },
-    { label: "Secondary color", value: "#36AFBA", type: "color" },
+    { label: "Primary color", value: primaryColor, type: "color" },
+    { label: "Secondary color", value: secondaryColor, type: "color" },
   ];
 
   const typographyData = [
-    { label: "Font family", value: "Arial", type: "text" },
-    { label: "Heading size", value: "1.25mm", type: "text" },
-    { label: "Text size", value: "0.75mm", type: "text" },
+    { label: "Font family", value: fontFamily, type: "text" },
+    { label: "Heading size", value: headingFontSize, type: "number" },
+    { label: "Text size", value: bodyFontSize, type: "number" },
   ];
 
   const spacingData = [
-    { label: "Section", value: "1.25mm", type: "text" },
-    { label: "Element", value: "0.75mm", type: "text" },
-    { label: "Title", value: "0.5mm", type: "text" },
+    { label: "Section", value: spacing.section, type: "number" },
+    { label: "Element", value: spacing.element, type: "number" },
+    { label: "Title", value: spacing.title, type: "number" },
   ];
 
   const borderradiusData = [
-    { label: "Border radius", value: "0.5mm", type: "text" },
+    { label: "Border radius", value: borderRadius, type: "number" },
   ];
 
   return (
@@ -129,7 +142,7 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
                   <React.Fragment key={index}>
                     <DataList.Item>
                       <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
-                      <DataList.ItemValue>{item.value}</DataList.ItemValue>
+                      <DataList.ItemValue>{item.value} {item.type === "number" ? "px" : ""}</DataList.ItemValue>
                     </DataList.Item>
                   </React.Fragment>
                 ))}
@@ -141,7 +154,7 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
                   <React.Fragment key={index}>
                     <DataList.Item>
                       <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
-                      <DataList.ItemValue>{item.value}</DataList.ItemValue>
+                      <DataList.ItemValue>{item.value} px</DataList.ItemValue>
                     </DataList.Item>
                   </React.Fragment>
                 ))}
@@ -153,7 +166,7 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
                   <React.Fragment key={index}>
                     <DataList.Item>
                       <DataList.ItemLabel>{item.label}</DataList.ItemLabel>
-                      <DataList.ItemValue>{item.value}</DataList.ItemValue>
+                      <DataList.ItemValue>{item.value} px</DataList.ItemValue>
                     </DataList.Item>
                   </React.Fragment>
                 ))}

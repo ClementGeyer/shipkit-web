@@ -28,6 +28,7 @@ interface DesignStepProps {
 }
 
 const optionsFont = [
+  "Arial",
   "Monospace",
   "Inter",
   "Josefin Sans",
@@ -106,7 +107,26 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
     setIsFontExpanded(!isFontExpanded);
   };
 
+  function rgbToHex(rgbString: string): string {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      return "#000000";
+    }
+
+    ctx.fillStyle = rgbString;
+    const computedColor = ctx.fillStyle;
+
+    return computedColor;
+  }
+
   const handleNextStep = () => {
+    const hexPrimaryColor = rgbToHex(localPrimaryColor);
+    const hexSecondaryColor = rgbToHex(localSecondaryColor);
+
+    console.log(hexPrimaryColor, hexSecondaryColor);
+
     setDesignState({
       bodyFontSize: sliderBodyText,
       headingFontSize: sliderHeadingText,
@@ -117,8 +137,8 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
       },
       borderRadius: sliderBorderRadius,
       fontFamily: localFontFamily,
-      primaryColor: localPrimaryColor,
-      secondaryColor: localSecondaryColor,
+      primaryColor: hexPrimaryColor.toString(),
+      secondaryColor: hexSecondaryColor.toString(),
     });
     setStep(step + 1);
   };
@@ -155,7 +175,7 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
               <CardContent className="space-y-6">
                 <div className="space-y-2">
                   <ColorPicker.Root
-                    defaultValue={parseColor("#eb5e41")}
+                    defaultValue={parseColor(localPrimaryColor)}
                     maxW="200px"
                     onValueChange={(val) =>
                       setLocalPrimaryColor(val.valueAsString)
@@ -172,7 +192,10 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
                         <ColorPicker.Content>
                           <ColorPicker.Area />
                           <HStack>
-                            <ColorPicker.EyeDropper size="xs" variant="outline" />
+                            <ColorPicker.EyeDropper
+                              size="xs"
+                              variant="outline"
+                            />
                             <ColorPicker.Sliders />
                           </HStack>
                         </ColorPicker.Content>
@@ -181,7 +204,7 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
                   </ColorPicker.Root>
 
                   <ColorPicker.Root
-                    defaultValue={parseColor("#eb5e41")}
+                    defaultValue={parseColor(secondaryColor)}
                     maxW="200px"
                     onValueChange={(val) =>
                       setLocalSecondaryColor(val.valueAsString)
@@ -198,7 +221,10 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
                         <ColorPicker.Content>
                           <ColorPicker.Area />
                           <HStack>
-                            <ColorPicker.EyeDropper size="xs" variant="outline" />
+                            <ColorPicker.EyeDropper
+                              size="xs"
+                              variant="outline"
+                            />
                             <ColorPicker.Sliders />
                           </HStack>
                         </ColorPicker.Content>
@@ -413,12 +439,17 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
             <div
               className={cn(
                 "overflow-hidden transition-all duration-300 ease-in-out",
-                isFontExpanded ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                isFontExpanded
+                  ? "max-h-[500px] opacity-100"
+                  : "max-h-0 opacity-0"
               )}
             >
               <CardContent className="space-y-6 pt-1">
                 <div className="space-y-2">
-                  <Select onValueChange={(value) => setLocalFontFamily(value)}>
+                  <Select
+                    onValueChange={(value) => setLocalFontFamily(value)}
+                    value={localFontFamily}
+                  >
                     <SelectTrigger className="w-[180px] bg-black">
                       <SelectValue placeholder="Select a font" />
                     </SelectTrigger>

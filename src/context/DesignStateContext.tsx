@@ -34,7 +34,7 @@ const defaultState: DesignState = {
   fontFamily: "Arial",
   borderRadius: [0.5],
   primaryColor: "#1C9488",
-  secondaryColor: "#000000",
+  secondaryColor: "#D61313",
 };
 
 const DesignContext = createContext<DesignContextType>({

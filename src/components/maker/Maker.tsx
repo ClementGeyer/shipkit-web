@@ -12,8 +12,8 @@ import {
 } from "@/components/ui/card";
 
 const Maker: React.FC = () => {
-  const [step, setStep] = useState(2);
-  const [sidebarWidth, setSidebarWidth] = useState(40);
+  const [step, setStep] = useState(0);
+  const [sidebarWidth, setSidebarWidth] = useState(30);
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
 
