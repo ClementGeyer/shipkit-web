@@ -96,23 +96,7 @@ const OverviewStep: React.FC<OverviewStepProps> = ({ step, setStep }) => {
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto scrollbar-gutter-stable px-4">
-        <Card className="w-full mx-auto bg-muted">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-xl">Informations</CardTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
-              onClick={toggleExpanded}
-            >
-              {isExpanded ? (
-                <ChevronUp className="h-4 w-4" />
-              ) : (
-                <ChevronDown className="h-4 w-4" />
-              )}
-            </Button>
-          </CardHeader>
-
+        <Card className="w-full mx-auto bg-muted pt-6">
           <div
             className={cn(
               "overflow-hidden transition-all duration-300 ease-in-out",
