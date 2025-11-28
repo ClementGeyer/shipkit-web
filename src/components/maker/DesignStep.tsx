@@ -1,26 +1,32 @@
-import React, { useEffect, useState } from "react";
-import SelectInput from "@/components/maker/SelectInput";
-import Button from "@/components/Button";
+import React, { useState } from "react";
 import { useDesignState } from "@/context/DesignStateContext";
-import ColorPicker from "@/components/maker/ColorPicker";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  ColorPicker,
+  HStack,
+  Portal,
+  parseColor,
+  Code,
+  Slider,
+} from "@chakra-ui/react";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface DesignStepProps {
   step: number;
   setStep: (value: number) => void;
 }
 
-const optionsBody = ["12px", "14px", "16px", "18px"];
-const optionsHeading = ["32px", "34px", "36px", "38px"];
-const optionsRadius = [
-  ".25rem",
-  ".5rem",
-  ".75rem",
-  "1rem",
-  "1.25rem",
-  "1.5rem",
-  "1.75rem",
-];
-const optionsSpacing = [".5rem", "1rem", "1.5rem", "2rem", "2.5rem", "3rem"];
 const optionsFont = [
   "Monospace",
   "Inter",
@@ -56,78 +62,387 @@ const DesignStep: React.FC<DesignStepProps> = ({ step, setStep }) => {
     borderRadius,
     fontFamily,
     spacing,
+    primaryColor,
+    secondaryColor,
     setDesignState,
   } = useDesignState();
 
+  const [isColorsExpanded, setIsColorsExpanded] = useState(true);
+  const [isSizingExpanded, setIsSizingExpanded] = useState(false);
+  const [isSpacingExpanded, setIsSpacingExpanded] = useState(false);
+  const [isBorderRadiusExpanded, setIsBorderRadiusExpanded] = useState(false);
+  const [isFontExpanded, setIsFontExpanded] = useState(false);
+
+  const [localFontFamily, setLocalFontFamily] = useState<string>(fontFamily);
+  const [localPrimaryColor, setLocalPrimaryColor] =
+    useState<string>(primaryColor);
+  const [localSecondaryColor, setLocalSecondaryColor] =
+    useState<string>(secondaryColor);
+
+  const [sliderHeadingText, setSliderHeadingText] = useState(headingFontSize);
+  const [sliderBodyText, setSliderBodyText] = useState(bodyFontSize);
+  const [sliderSpacingSection, setSliderSpacingSection] = useState(
+    spacing.section
+  );
+  const [sliderSpacingElement, setSliderSpacingElement] = useState(
+    spacing.element
+  );
+  const [sliderSpacingTitle, setSliderSpacingTitle] = useState(spacing.title);
+  const [sliderBorderRadius, setSliderBorderRadius] = useState(borderRadius);
+
+  const toggleColorsExpanded = () => {
+    setIsColorsExpanded(!isColorsExpanded);
+  };
+  const toggleSizingExpanded = () => {
+    setIsSizingExpanded(!isSizingExpanded);
+  };
+  const toggleSpacingExpanded = () => {
+    setIsSpacingExpanded(!isSpacingExpanded);
+  };
+  const toggleBorderRadiusExpanded = () => {
+    setIsBorderRadiusExpanded(!isBorderRadiusExpanded);
+  };
+  const toggleFontExpanded = () => {
+    setIsFontExpanded(!isFontExpanded);
+  };
+
   const handleNextStep = () => {
+    setDesignState({
+      bodyFontSize: sliderBodyText,
+      headingFontSize: sliderHeadingText,
+      spacing: {
+        section: sliderSpacingSection,
+        element: sliderSpacingElement,
+        title: sliderSpacingTitle,
+      },
+      borderRadius: sliderBorderRadius,
+      fontFamily: localFontFamily,
+      primaryColor: localPrimaryColor,
+      secondaryColor: localSecondaryColor,
+    });
     setStep(step + 1);
   };
 
   return (
-    <div className="flex flex-col h-[70vh] p-4">
-      <div className="flex flex-col gap-4">
-        <h1>
-          <b>Step 2: </b>Design
-        </h1>
-        <p>Choose a primary color</p>
-        <ColorPicker default_value="#1C9488" />
-        <SelectInput
-          name="Font family"
-          keyValue="fontFamily"
-          options={optionsFont}
-          designState={fontFamily}
-          setDesignState={setDesignState}
-        />
-        <div className="flex flex-row gap-4">
-          <SelectInput
-            name="Heading size"
-            keyValue="headingFontSize"
-            options={optionsHeading}
-            designState={headingFontSize}
-            setDesignState={setDesignState}
-          />
-          <SelectInput
-            name="Text size"
-            keyValue="bodyFontSize"
-            options={optionsBody}
-            designState={bodyFontSize}
-            setDesignState={setDesignState}
-          />
-        </div>
-        <SelectInput
-          name="Border radius"
-          keyValue="borderRadius.custom"
-          options={optionsRadius}
-          designState={borderRadius.custom}
-          setDesignState={setDesignState}
-        />
-        <div className="flex flex-row gap-4">
-          <SelectInput
-            name="Spacing Section"
-            keyValue="spacing.section"
-            options={optionsSpacing}
-            designState={spacing.section}
-            setDesignState={setDesignState}
-          />
-          <SelectInput
-            name="Spacing Element"
-            keyValue="spacing.element"
-            options={optionsSpacing}
-            designState={spacing.element}
-            setDesignState={setDesignState}
-          />
-          <SelectInput
-            name="Spacing Title"
-            keyValue="spacing.title"
-            options={optionsSpacing}
-            designState={spacing.title}
-            setDesignState={setDesignState}
-          />
+    <div className="flex flex-col h-full">
+      <div className="flex-1 overflow-y-auto scrollbar-gutter-stable px-4">
+        <div className="flex flex-col gap-4">
+          <Card className="w-full mx-auto bg-muted">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-xl">Colors</CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
+                onClick={toggleColorsExpanded}
+              >
+                {isColorsExpanded ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </CardHeader>
+
+            <div
+              className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                isColorsExpanded
+                  ? "max-h-[500px] opacity-100"
+                  : "max-h-0 opacity-0"
+              )}
+            >
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <ColorPicker.Root
+                    defaultValue={parseColor("#eb5e41")}
+                    maxW="200px"
+                    onValueChange={(val) =>
+                      setLocalPrimaryColor(val.valueAsString)
+                    }
+                  >
+                    <ColorPicker.HiddenInput />
+                    <ColorPicker.Label>Primary color</ColorPicker.Label>
+                    <ColorPicker.Control>
+                      <ColorPicker.Input className="bg-black px-2 rounded-lg" />
+                      <ColorPicker.Trigger />
+                    </ColorPicker.Control>
+                    <Portal>
+                      <ColorPicker.Positioner>
+                        <ColorPicker.Content>
+                          <ColorPicker.Area />
+                          <HStack>
+                            <ColorPicker.EyeDropper size="xs" variant="outline" />
+                            <ColorPicker.Sliders />
+                          </HStack>
+                        </ColorPicker.Content>
+                      </ColorPicker.Positioner>
+                    </Portal>
+                  </ColorPicker.Root>
+
+                  <ColorPicker.Root
+                    defaultValue={parseColor("#eb5e41")}
+                    maxW="200px"
+                    onValueChange={(val) =>
+                      setLocalSecondaryColor(val.valueAsString)
+                    }
+                  >
+                    <ColorPicker.HiddenInput />
+                    <ColorPicker.Label>Secondary color</ColorPicker.Label>
+                    <ColorPicker.Control>
+                      <ColorPicker.Input className="bg-black px-2 rounded-lg" />
+                      <ColorPicker.Trigger />
+                    </ColorPicker.Control>
+                    <Portal>
+                      <ColorPicker.Positioner>
+                        <ColorPicker.Content>
+                          <ColorPicker.Area />
+                          <HStack>
+                            <ColorPicker.EyeDropper size="xs" variant="outline" />
+                            <ColorPicker.Sliders />
+                          </HStack>
+                        </ColorPicker.Content>
+                      </ColorPicker.Positioner>
+                    </Portal>
+                  </ColorPicker.Root>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          <Card className="w-full mx-auto bg-muted">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-xl">Sizing</CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
+                onClick={toggleSizingExpanded}
+              >
+                {isSizingExpanded ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </CardHeader>
+
+            <div
+              className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                isSizingExpanded
+                  ? "max-h-[500px] opacity-100"
+                  : "max-h-0 opacity-0"
+              )}
+            >
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Code className="bg-black">{sliderHeadingText}</Code>
+                  <Slider.Root
+                    value={sliderHeadingText}
+                    width="200px"
+                    onValueChange={(val) => setSliderHeadingText(val.value)}
+                  >
+                    <Slider.Label>Heading Text</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+
+                  <Code className="bg-black">{sliderBodyText}</Code>
+                  <Slider.Root
+                    value={sliderBodyText}
+                    width="200px"
+                    onValueChange={(val) => setSliderBodyText(val.value)}
+                  >
+                    <Slider.Label>Body Text</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          <Card className="w-full mx-auto bg-muted">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-xl">Spacing</CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
+                onClick={toggleSpacingExpanded}
+              >
+                {isSpacingExpanded ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </CardHeader>
+
+            <div
+              className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                isSpacingExpanded
+                  ? "max-h-[500px] opacity-100"
+                  : "max-h-0 opacity-0"
+              )}
+            >
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Code className="bg-black">{sliderSpacingSection}</Code>
+                  <Slider.Root
+                    value={sliderSpacingSection}
+                    width="200px"
+                    onValueChange={(val) => setSliderSpacingSection(val.value)}
+                  >
+                    <Slider.Label>Section</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+
+                  <Code className="bg-black">{sliderSpacingElement}</Code>
+                  <Slider.Root
+                    value={sliderSpacingElement}
+                    width="200px"
+                    onValueChange={(val) => setSliderSpacingElement(val.value)}
+                  >
+                    <Slider.Label>Element</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+
+                  <Code className="bg-black">{sliderSpacingTitle}</Code>
+                  <Slider.Root
+                    value={sliderSpacingTitle}
+                    width="200px"
+                    onValueChange={(val) => setSliderSpacingTitle(val.value)}
+                  >
+                    <Slider.Label>Title</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          <Card className="w-full mx-auto bg-muted">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-xl">Border radius</CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
+                onClick={toggleBorderRadiusExpanded}
+              >
+                {isBorderRadiusExpanded ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </CardHeader>
+
+            <div
+              className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                isBorderRadiusExpanded
+                  ? "max-h-[500px] opacity-100"
+                  : "max-h-0 opacity-0"
+              )}
+            >
+              <CardContent className="space-y-6">
+                <div className="space-y-2">
+                  <Code className="bg-black">{sliderBorderRadius}</Code>
+                  <Slider.Root
+                    value={sliderBorderRadius}
+                    width="200px"
+                    onValueChange={(val) => setSliderBorderRadius(val.value)}
+                  >
+                    <Slider.Label>Border radius</Slider.Label>
+                    <Slider.Control>
+                      <Slider.Track className="bg-black">
+                        <Slider.Range />
+                      </Slider.Track>
+                      <Slider.Thumbs className="bg-white" />
+                    </Slider.Control>
+                  </Slider.Root>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          <Card className="w-full mx-auto bg-muted">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-xl">Font</CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 hover:bg-muted-foreground/20 transition-colors"
+                onClick={toggleFontExpanded}
+              >
+                {isFontExpanded ? (
+                  <ChevronUp className="h-4 w-4" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" />
+                )}
+              </Button>
+            </CardHeader>
+
+            <div
+              className={cn(
+                "overflow-hidden transition-all duration-300 ease-in-out",
+                isFontExpanded ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+              )}
+            >
+              <CardContent className="space-y-6 pt-1">
+                <div className="space-y-2">
+                  <Select onValueChange={(value) => setLocalFontFamily(value)}>
+                    <SelectTrigger className="w-[180px] bg-black">
+                      <SelectValue placeholder="Select a font" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectLabel>Fonts</SelectLabel>
+                        {optionsFont.map((font) => (
+                          <SelectItem key={font} value={font}>
+                            {font}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
         </div>
       </div>
-      <div className="flex justify-between mt-8">
-        <Button name="Back" onClick={() => setStep(step - 1)} />
-        <Button name="Next step" onClick={handleNextStep} />
+
+      <div className="flex justify-between mt-8 p-4">
+        <Button onClick={() => setStep(step - 1)}>Back</Button>
+        <Button onClick={handleNextStep}>Next step</Button>
       </div>
     </div>
   );

@@ -4,18 +4,17 @@ import { createContext, useContext, useState, ReactNode } from "react";
 export type DesignState = {
   projectName: string;
   projectDescription: string;
-  bodyFontSize: string;
-  headingFontSize: string;
+  bodyFontSize: number[];
+  headingFontSize: number[];
   spacing: {
-    section: string;
-    element: string;
-    title: string;
+    section: number[];
+    element: number[];
+    title: number[];
   };
   fontFamily: string;
-  borderRadius: {
-    custom: string;
-  };
+  borderRadius: number[];
   primaryColor: string;
+  secondaryColor: string;
 };
 
 type DesignContextType = DesignState & {
@@ -25,18 +24,17 @@ type DesignContextType = DesignState & {
 const defaultState: DesignState = {
   projectName: "",
   projectDescription: "",
-  bodyFontSize: "16px",
-  headingFontSize: "36px",
+  bodyFontSize: [16],
+  headingFontSize: [36],
   spacing: {
-    section: "3rem",
-    element: "1.5rem",
-    title: ".5rem",
+    section: [3],
+    element: [1.5],
+    title: [0.5],
   },
   fontFamily: "Arial",
-  borderRadius: {
-    custom: ".5rem",
-  },
+  borderRadius: [0.5],
   primaryColor: "#1C9488",
+  secondaryColor: "#000000",
 };
 
 const DesignContext = createContext<DesignContextType>({
