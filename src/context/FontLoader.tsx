@@ -24,7 +24,7 @@ const FontLoader = ({ font, children }: FontLoaderProps) => {
   }, [font]);
 
   return (
-    <div style={{ fontFamily: `${font}` }}>
+    <div style={{ fontFamily: `${font}` }} className="h-full w-full">
       {children}
     </div>
   );

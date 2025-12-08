@@ -89,7 +89,6 @@ const Navbar2: React.FC = () => {
 
   return (
     <>
-      {/* Desktop Navbar - hidden on mobile */}
       <div
         className={`hidden md:block fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-700 ease-out ${
           isScrolled ? "top-6" : "top-0"

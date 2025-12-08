@@ -63,13 +63,13 @@ const config: Config = {
   			}
   		},
   		spacing: {
-  			section: 'spacing.section',
-  			element: 'spacing.element',
-  			title: 'spacing.title'
+  			section: spacing.section,
+  			element: spacing.element,
+  			title: spacing.title
   		},
   		fontSize: {
-  			body: 'fontSize.body',
-  			heading: 'fontSize.heading'
+  			body: fontSize.body,
+  			heading: fontSize.heading
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

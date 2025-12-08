@@ -25,12 +25,12 @@ type DesignContextType = DesignState & {
 const defaultState: DesignState = {
   projectName: "",
   projectDescription: "",
-  bodyFontSize: [16],
-  headingFontSize: [36],
+  bodyFontSize: [12],
+  headingFontSize: [24],
   spacing: {
-    section: [3],
-    element: [1.5],
-    title: [0.5],
+    section: [30],
+    element: [35],
+    title: [20],
   },
   fontFamily: "Arial",
   borderRadius: [0.5],

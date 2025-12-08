@@ -2,29 +2,23 @@
 import React from "react";
 import Button from "@/components/preview/Button";
 import { siteConfig } from "@/config/site";
-import Media from "@/components/preview/Media";
+import Image from "next/image";
 import { useDesignState } from "@/context/DesignStateContext";
 
 const Navbar: React.FC = () => {
   const { spacing, primaryColor, bodyFontSize } = useDesignState();
 
   return (
-    <header className="px-5 py-7 text-center flex flex-row justify-between items-center shadow-xl">
+    <header className="px-5 py-7 text-center flex flex-row justify-between items-center shadow-xl bg-muted rounded-t-xl">
       <a href={siteConfig.url} className="w-32 h-10 flex">
-        <Media
-          type="image"
-          alt="logo"
-          url="/logo.png"
-          aspect="logo"
-          className="w-full h-auto"
-        />
+        <Image src="/logo.png" alt="Logo" width={128} height={40} />
       </a>
-      <div className="grid grid-flow-col" style={{ gap: spacing.element }}>
+      <div className="grid grid-flow-col" style={{ gap: spacing.element[0] }}>
         <a
           href="#"
           style={
             {
-              fontSize: bodyFontSize,
+              fontSize: bodyFontSize[0],
               "--tw-bg-opacity": "1",
               "--primary": primaryColor,
               "--dynamic-color": primaryColor,

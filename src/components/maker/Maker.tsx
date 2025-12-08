@@ -39,18 +39,21 @@ const Maker: React.FC = () => {
     setIsResizing(false);
   };
 
-  const resize = useCallback((e: MouseEvent) => {
-    if (isResizing && sidebarRef.current) {
-      const newWidth = (e.clientX / window.innerWidth) * 100;
-      const MIN_WIDTH = 25;
-      const MAX_WIDTH = 45;
-      const constrainedWidth = Math.min(
-        Math.max(newWidth, MIN_WIDTH),
-        MAX_WIDTH
-      );
-      setSidebarWidth(constrainedWidth);
-    }
-  }, [isResizing]);
+  const resize = useCallback(
+    (e: MouseEvent) => {
+      if (isResizing && sidebarRef.current) {
+        const newWidth = (e.clientX / window.innerWidth) * 100;
+        const MIN_WIDTH = 25;
+        const MAX_WIDTH = 45;
+        const constrainedWidth = Math.min(
+          Math.max(newWidth, MIN_WIDTH),
+          MAX_WIDTH
+        );
+        setSidebarWidth(constrainedWidth);
+      }
+    },
+    [isResizing]
+  );
 
   useEffect(() => {
     if (isResizing) {
@@ -84,13 +87,14 @@ const Maker: React.FC = () => {
         style={{
           width: `${sidebarWidth}vw`,
           transition: isResizing ? "none" : "width 200ms ease-in-out",
+          minWidth: "min-content", // Prevents sidebar from shrinking too much
         }}
       >
-        <CardHeader className="p-6 border-b bg-card text-center">
+        <CardHeader className="p-6 border-b text-center">
           <CardTitle className="text-2xl font-bold">{getStepTitle()}</CardTitle>
         </CardHeader>
 
-        <CardContent className="flex-1 p-2 overflow-hidden bg-background">
+        <CardContent className="flex-1 p-4 overflow-hidden bg-background">
           <div className="h-full flex flex-col">
             {step === 0 && <InformationsStep step={step} setStep={setStep} />}
             {step === 1 && <DesignStep step={step} setStep={setStep} />}
@@ -112,14 +116,10 @@ const Maker: React.FC = () => {
         </div>
       </div>
 
-      <div
-        className="flex-1 flex justify-center items-center bg-muted transition-all duration-200"
-        style={{
-          width: `${100 - sidebarWidth}vw`,
-          transition: isResizing ? "none" : "width 200ms ease-in-out",
-        }}
-      >
-        <WebsitePreview step={step} />
+      <div className="flex-1 bg-muted transition-all duration-200 min-w-0 p-4">
+        <div className="h-full overflow-hidden">
+          <WebsitePreview step={step} />
+        </div>
       </div>
 
       {isResizing && <div className="fixed inset-0 z-10 cursor-col-resize" />}

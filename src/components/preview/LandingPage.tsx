@@ -35,7 +35,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({
   const { borderRadius, bodyFontSize, primaryColor } = useDesignState();
   return (
     <div
-      style={{ borderRadius: borderRadius.custom }}
+      style={{ borderRadius: borderRadius[0] }}
       className={`overflow-hidden border border-gray-200 shadow-lg flex h-72 ${
         isHorizontal ? "flex-row p-6" : "flex-col px-6 pt-6"
       } ${className}`}
@@ -49,7 +49,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({
           <span className="w-10 h-10 border rounded-md flex justify-center items-center" style={{ backgroundColor: primaryColor }}>{icon}</span>
           <h3 className="font-semibold text-lg">{item.name}</h3>
         </div>
-        <p className={`${!isHorizontal ? "text-center" : ""}`} style={{ fontSize: bodyFontSize }}>
+        <p className={`${!isHorizontal ? "text-center" : ""}`} style={{ fontSize: bodyFontSize[0] }}>
           {item.text}
         </p>
       </div>
@@ -92,8 +92,8 @@ const LandingPage: React.FC = () => {
         <h1
           className="text-center font-bold"
           style={{
-            fontSize: headingFontSize,
-            marginBottom: spacing.title,
+            fontSize: headingFontSize[0],
+            marginBottom: spacing.title[0],
           }}
         >
           Build Limitless Web Experiences Without Touching a Line of Code.
@@ -102,12 +102,12 @@ const LandingPage: React.FC = () => {
         <div className="w-full flex flex-col justify-between items-center">
           <p
             className="text-center"
-            style={{ fontSize: bodyFontSize }}
+            style={{ fontSize: bodyFontSize[0] }}
           >
             Empowering over <b>50,000+</b> creators worldwide — from solo
             founders to enterprise teams. Join them today.
           </p>
-          <div className="flex" style={{ gap: spacing.element }}>
+          <div className="flex" style={{ gap: spacing.element[0] }}>
             <Button label="Try it for free" outline />
             <Button label="Live playground" />
           </div>
@@ -116,16 +116,16 @@ const LandingPage: React.FC = () => {
       <Section className="flex flex-col items-center">
         <h1
           className="text-center font-bold"
-          style={{ marginBottom: spacing.title, fontSize: headingFontSize }}
+          style={{ marginBottom: spacing.title[0], fontSize: headingFontSize[0] }}
         >
           What&apos;s going on?
         </h1>
 
         <div
           className="flex flex-col w-full max-w-6xl"
-          style={{ gap: spacing.element }}
+          style={{ gap: spacing.element[0] }}
         >
-          <div className="flex" style={{ gap: spacing.element }}>
+          <div className="flex" style={{ gap: spacing.element[0] }}>
             <FeatureItem
               item={{
                 name: "Element Customization",
@@ -155,7 +155,7 @@ const LandingPage: React.FC = () => {
               icon={<RocketIcon className="w-6 h-6" color="#ffffff" />}
             />
           </div>
-          <div className="flex" style={{ gap: spacing.element }}>
+          <div className="flex" style={{ gap: spacing.element[0] }}>
             <FeatureItem
               item={{
                 name: "Content Integration",

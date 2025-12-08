@@ -9,16 +9,17 @@ interface WebsitePreviewProps {
   step: number;
 }
 
-
-const WebsitePreview: React.FC<WebsitePreviewProps> = ({ step }) => {
+const WebsitePreview: React.FC<WebsitePreviewProps> = () => {
   const { fontFamily } = useDesignState();
 
   return (
     <FontLoader font={fontFamily}>
-      <div className={`website-preview ${step < 3 ? "h-[90vh] w-[50vw]" : "w-[90vw] h-[75vh]"} border border-black dark:border-white rounded-xl overflow-y-scroll shadow-xl`}>
-        <Navbar />
-        <LandingPage />
-        <Footer />
+      <div className="h-full border border-gray-300 rounded-xl overflow-y-auto">
+        <div className="min-h-full">
+          <Navbar />
+          <LandingPage />
+          <Footer />
+        </div>
       </div>
     </FontLoader>
   );

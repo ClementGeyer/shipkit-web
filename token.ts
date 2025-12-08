@@ -1,6 +1,6 @@
 export const spacing = {
   section: "5rem",
-  element: "1.5rem",
+  element: "3.5rem",
   title: "2rem",
 };
 
